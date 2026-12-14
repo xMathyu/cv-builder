@@ -21,7 +21,7 @@ export const defaultCVData: CVData = {
     fullName: "Mathyu Cardozo",
     title: "AI Lead / Solutions Architect",
     email: "xmathyu@gmail.com",
-    phone: "+51 924-283-802",
+    phone: "+51 994-283-802",
     location: "Peru",
     linkedin: "mathyu-cardozo",
     github: "xMathyu",

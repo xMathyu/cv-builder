@@ -21,7 +21,7 @@ export const spanishCVData: CVData = {
     fullName: "Mathyu Cardozo",
     title: "AI Lead / Arquitecto de Soluciones",
     email: "xmathyu@gmail.com",
-    phone: "+51 924-283-802",
+    phone: "+51 994-283-802",
     location: "Perú",
     linkedin: "mathyu-cardozo",
     github: "xMathyu",
