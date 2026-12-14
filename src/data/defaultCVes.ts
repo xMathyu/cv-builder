@@ -25,7 +25,7 @@ export const spanishCVData: CVData = {
     location: "Perú",
     linkedin: "mathyu-cardozo",
     github: "xMathyu",
-    website: "https://mathyu-portfolio.vercel.app/",
+    website: "http://mathyu.mathyusolutions.com/",
     profileImage: "/mathyu-profile.jpg",
     summary:
       "Desarrollador Fullstack Sr con 6 años de experiencia, los últimos 3 años trabajando de forma remota para empresas de EE.UU. con tecnologías como Next.js, NestJS, Java Spring Boot, Azure y DevOps. Tengo experiencia trabajando en startups en sectores como Retail, Fintech y Proveedores SaaS. Me especializo en el desarrollo de soluciones complejas, principalmente en telemetría financiera, automatización retail, CI/CD y pruebas de calidad. Trabajo de forma práctica en DevSecOps y seguridad de aplicaciones: análisis estático y dinámico integrado en pipelines de CI/CD, remediación del OWASP Top 10, gestión de identidad y accesos con Keycloak, y testing de seguridad automatizado con Playwright cubriendo flujos autenticados, autorización y configuración de seguridad. Comprometido con la mejora continua y la construcción de software eficiente y escalable.",

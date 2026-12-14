@@ -25,7 +25,7 @@ export const defaultCVData: CVData = {
     location: "Peru",
     linkedin: "mathyu-cardozo",
     github: "xMathyu",
-    website: "https://mathyu-portfolio.vercel.app/",
+    website: "http://mathyu.mathyusolutions.com/",
     profileImage: "/mathyu-profile.jpg",
     summary:
       "Sr Fullstack Developer with 6 years of experience, the last 3 years working remotely for US companies with technologies such as Next.js, NestJS, Java Spring Boot, Azure and DevOps. I have experience working in startups for different companies in sectors such as Retail, Fintech and SaaS Providers. I specialize in developing complex solutions, mainly for telemetries in the financial, retail automation, CI/CD and quality testing. I work hands-on across DevSecOps and application security: static and dynamic analysis embedded in CI/CD pipelines, OWASP Top 10 remediation, identity and access management with Keycloak, and automated security testing with Playwright covering authenticated flows, authorization and security configuration. Committed to continuous improvement and building efficient and scalable software.",
