@@ -260,14 +260,12 @@ export const CVProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const { language } = useUI();
 
-  // Initialize reducer with the correct language data from localStorage synchronously
-  const [cvData, dispatch] = useReducer(cvReducer, undefined, () => {
-    const savedLang =
-      typeof window !== "undefined"
-        ? localStorage.getItem("cv-language")
-        : null;
-    return savedLang === "es" ? spanishCVData : defaultCVData;
-  });
+  // Seed from the UI language rather than reading localStorage here: during
+  // hydration useUI() returns the server snapshot, so server and client start
+  // from the same dataset. The effect below swaps in the saved language after.
+  const [cvData, dispatch] = useReducer(cvReducer, language, (lang) =>
+    lang === "es" ? spanishCVData : defaultCVData,
+  );
 
   // Swap data when language changes at runtime
   useEffect(() => {

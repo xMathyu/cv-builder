@@ -117,6 +117,17 @@ body {
     position: relative;
   }
 
+  /* Orden de lectura del PDF: Chrome escribe el texto en orden de pintado, y
+     los elementos posicionados se pintan después del resto. Con sólo el
+     sidebar en `relative` (lo necesita para quedar sobre la banda fija), el
+     nombre y el contacto salían después de la experiencia de la hoja, y un
+     ATS toma las primeras líneas como nombre. Posicionar también la columna
+     principal hace que ambas se pinten en orden de documento: sidebar
+     primero. No cambia nada visible. */
+  #cv-preview > .grid > div:last-child {
+    position: relative;
+  }
+
   /* Espaciado: los p-8/p-6 de pantalla son excesivos en 210mm. Se recorta
      el ritmo vertical en vez del tamaño de letra, que ya está al límite
      de lo legible en papel. */
@@ -148,10 +159,18 @@ body {
   }
 
   /* Los proyectos mantienen 2 columnas (el breakpoint `md` no aplica a
-     210mm) y no se estiran a la altura de la tarjeta más alta. */
+     210mm) y todas las tarjetas miden lo mismo: cada fila toma la altura de
+     la tarjeta más alta del grid, y el enlace queda al pie de cada una. */
   #cv-preview .md\:grid-cols-2 {
     grid-template-columns: 1fr 1fr !important;
-    align-items: start;
+    grid-auto-rows: 1fr;
+    gap: 0.9rem !important;
+  }
+
+  /* Una tarjeta de proyecto partida entre dos hojas rompe la grilla de
+     alturas iguales; son cortas, así que pasan enteras a la hoja siguiente. */
+  #cv-preview .project-card {
+    break-inside: avoid;
   }
 
   /* Cortes de página. Ojo: aplicar `break-inside: avoid` a `*` (o a las

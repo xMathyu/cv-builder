@@ -4,6 +4,7 @@ import React from "react";
 import { useCV } from "@/context/CVContext";
 import Image from "next/image";
 import TechIcon from "./TechIcon";
+import { displayUrl } from "@/lib/displayUrl";
 import {
   Mail,
   Phone,
@@ -166,7 +167,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.linkedin}
+                        linkedin.com/in/{personalInfo.linkedin}
                       </a>
                     </div>
                   )}
@@ -179,7 +180,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.github}
+                        github.com/{personalInfo.github}
                       </a>
                     </div>
                   )}
@@ -192,7 +193,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.website}
+                        {displayUrl(personalInfo.website)}
                       </a>
                     </div>
                   )}
@@ -476,16 +477,16 @@ const CVPreview: React.FC = () => {
                 Recent Personal Projects
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 md:auto-rows-fr gap-6">
                 {projects.map((project) => (
                   <div
                     key={project.id}
-                    className="flex flex-col rounded-lg border border-blue-200 bg-blue-50 p-6"
+                    className="project-card flex flex-col rounded-lg border border-blue-200 bg-blue-50 p-6"
                   >
                     {/* Project Header */}
                     <div className="flex items-center mb-3">
                       <Code
-                        className="w-6 h-6 mr-3 flex-shrink-0"
+                        className="w-5 h-5 mr-2 flex-shrink-0"
                         style={{ color: theme.colors.primary }}
                       />
                       {project.url ? (
@@ -493,14 +494,14 @@ const CVPreview: React.FC = () => {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-lg font-bold hover:opacity-75 transition-opacity"
+                          className="text-base font-bold leading-snug hover:opacity-75 transition-opacity"
                           style={{ color: theme.colors.text }}
                         >
                           {project.name}
                         </a>
                       ) : (
                         <h3
-                          className="text-lg font-bold"
+                          className="text-base font-bold leading-snug"
                           style={{ color: theme.colors.text }}
                         >
                           {project.name}
@@ -510,7 +511,7 @@ const CVPreview: React.FC = () => {
 
                     {/* Technologies */}
                     <div className="mb-3">
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5">
                         {project.technologies.map((tech) => (
                           <span
                             key={tech}
@@ -533,7 +534,7 @@ const CVPreview: React.FC = () => {
 
                     {/* Description */}
                     <p
-                      className="text-sm leading-relaxed mb-3 flex-grow"
+                      className="text-xs leading-relaxed mb-3"
                       style={{ color: theme.colors.muted }}
                     >
                       {project.description}
@@ -565,10 +566,12 @@ const CVPreview: React.FC = () => {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors"
+                          className="inline-flex max-w-full items-center px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors"
                         >
-                          <ExternalLink className="w-4 h-4 mr-1" />
-                          Live Demo
+                          <ExternalLink className="w-4 h-4 mr-1 flex-shrink-0" />
+                          <span className="break-all">
+                            {displayUrl(project.url)}
+                          </span>
                         </a>
                       )}
                       {project.github && (
