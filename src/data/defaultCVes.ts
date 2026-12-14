@@ -25,7 +25,7 @@ export const spanishCVData: CVData = {
     location: "Perú",
     linkedin: "mathyu-cardozo",
     github: "xMathyu",
-    website: "http://mathyu.mathyusolutions.com/",
+    website: "https://mathyu.mathyusolutions.com/",
     profileImage: "/mathyu-profile.jpg",
     summary:
       "Desarrollador Fullstack Sr con 6 años de experiencia, los últimos 3 años trabajando de forma remota para empresas de EE.UU. con tecnologías como Next.js, NestJS, Java Spring Boot, Azure y DevOps. Tengo experiencia trabajando en startups en sectores como Retail, Fintech y Proveedores SaaS. Me especializo en el desarrollo de soluciones complejas, principalmente en telemetría financiera, automatización retail, CI/CD y pruebas de calidad. Trabajo de forma práctica en DevSecOps y seguridad de aplicaciones: análisis estático y dinámico integrado en pipelines de CI/CD, remediación del OWASP Top 10, gestión de identidad y accesos con Keycloak, y testing de seguridad automatizado con Playwright cubriendo flujos autenticados, autorización y configuración de seguridad. Comprometido con la mejora continua y la construcción de software eficiente y escalable.",
@@ -681,6 +681,62 @@ export const spanishCVData: CVData = {
   ],
   projects: [
     {
+      id: "proj-5",
+      name: "Mathyu's APIs - APIs de envíos y facturación electrónica para Perú",
+      description:
+        "SaaS que da a los ecommerce peruanos APIs REST para los couriers Shalom y Olva (tracking, agencias, cotización y registro de envíos) y para la facturación electrónica de SUNAT, en una sola cuenta con API keys por API y planes mensuales. Cada API también funciona como servidor MCP, para que un asistente de IA rastree un envío o emita un comprobante.",
+      technologies: [
+        "NestJS",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Next.js",
+        "GCP",
+        "Docker",
+        "Vercel",
+        "MCP",
+      ],
+      startDate: "2026-10",
+      endDate: "",
+      url: "https://apis.mathyusolutions.com/",
+      image: "",
+      highlights: [
+        "Construí tres APIs REST detrás de un solo gateway en NestJS + Fastify, con API keys hasheadas, cuotas por plan y rate limiting",
+        "Implementé la facturación electrónica SUNAT de punta a punta: facturas, boletas, notas de crédito y débito y guías de remisión, con XML firmado, CDR y PDF",
+        "Publiqué un servidor MCP por API para que ChatGPT, Claude, Cursor y VS Code rastreen envíos, creen guías o emitan comprobantes",
+        "Construí el portal de clientes en Next.js: documentación, dashboard de consumo, pagos con Yape/Plin y panel de admin; backend en GCP Cloud Run con Postgres en Neon",
+        "En producción detrás de los envíos y comprobantes electrónicos de la tienda online de TWENTY",
+      ],
+    },
+    {
+      id: "proj-6",
+      name: "TWENTY - Tienda online y punto de venta de moda urbana",
+      description:
+        "Tienda online, panel de administración y punto de venta para TWENTY, marca de moda urbana juvenil de Gamarra, Lima. Reconstruida desde cero en Next.js y Postgres para reemplazar una plataforma en Laravel, conservando sus datos, URLs y SEO.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Drizzle",
+        "Firebase",
+        "Culqi",
+        "Cloudflare",
+        "Vercel",
+      ],
+      startDate: "2026-09",
+      endDate: "",
+      url: "https://twentymoda.com/",
+      image: "",
+      highlights: [
+        "Migré el catálogo (387 variantes de producto) de la base MySQL anterior a Postgres, con redirecciones 301 que conservan las URLs antiguas y el SEO",
+        "Checkout con pago con tarjeta vía Culqi, Yape y Plin, promociones por cantidad (2 x S/ 100) y seguimiento de pedidos",
+        "Envíos por distrito en Lima y a todo el Perú con Shalom y Olva, creando las guías del courier desde el panel",
+        "Punto de venta para la tienda física que emite boletas y facturas electrónicas con mi propia API de SUNAT, con reintentos automáticos",
+        "Panel de administración para productos, variantes, stock, pedidos, promociones y contenido",
+      ],
+    },
+    {
       id: "proj-1",
       name: "Monyx - App de Finanzas Personales con IA",
       description:
@@ -711,13 +767,13 @@ export const spanishCVData: CVData = {
     },
     {
       id: "proj-2",
-      name: "Calarm - Alarmas inteligentes según tu agenda",
+      name: "Calarmi - Alarmas inteligentes según tu agenda",
       description:
         "App nativa de iPhone publicada en la App Store que crea alarmas a partir de los eventos del calendario: en dos toques eliges el evento y cuántos minutos antes quieres despertar. Desarrollada en Swift y SwiftUI.",
       technologies: ["Swift", "SwiftUI", "iOS", "EventKit", "App Store"],
       startDate: "2025-01",
       endDate: "",
-      url: "https://apps.apple.com/us/app/calarm-smart-alarms/id6772419323",
+      url: "https://calarmi.mathyusolutions.com/",
       image: "",
       highlights: [
         "Reduje poner una alarma a dos toques: elegir el evento del calendario y cuántos minutos antes debe sonar",
