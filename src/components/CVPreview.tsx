@@ -4,6 +4,7 @@ import React from "react";
 import { useCV } from "@/context/CVContext";
 import Image from "next/image";
 import TechIcon from "./TechIcon";
+import { displayUrl } from "@/lib/displayUrl";
 import {
   Mail,
   Phone,
@@ -166,7 +167,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.linkedin}
+                        linkedin.com/in/{personalInfo.linkedin}
                       </a>
                     </div>
                   )}
@@ -179,7 +180,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.github}
+                        github.com/{personalInfo.github}
                       </a>
                     </div>
                   )}
@@ -192,7 +193,7 @@ const CVPreview: React.FC = () => {
                         rel="noopener noreferrer"
                         className="text-sm hover:text-blue-200 transition-colors"
                       >
-                        {personalInfo.website}
+                        {displayUrl(personalInfo.website)}
                       </a>
                     </div>
                   )}
@@ -565,10 +566,12 @@ const CVPreview: React.FC = () => {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors"
+                          className="inline-flex max-w-full items-center px-3 py-2 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors"
                         >
-                          <ExternalLink className="w-4 h-4 mr-1" />
-                          Live Demo
+                          <ExternalLink className="w-4 h-4 mr-1 flex-shrink-0" />
+                          <span className="break-all">
+                            {displayUrl(project.url)}
+                          </span>
                         </a>
                       )}
                       {project.github && (

@@ -117,6 +117,17 @@ body {
     position: relative;
   }
 
+  /* Orden de lectura del PDF: Chrome escribe el texto en orden de pintado, y
+     los elementos posicionados se pintan después del resto. Con sólo el
+     sidebar en `relative` (lo necesita para quedar sobre la banda fija), el
+     nombre y el contacto salían después de la experiencia de la hoja, y un
+     ATS toma las primeras líneas como nombre. Posicionar también la columna
+     principal hace que ambas se pinten en orden de documento: sidebar
+     primero. No cambia nada visible. */
+  #cv-preview > .grid > div:last-child {
+    position: relative;
+  }
+
   /* Espaciado: los p-8/p-6 de pantalla son excesivos en 210mm. Se recorta
      el ritmo vertical en vez del tamaño de letra, que ya está al límite
      de lo legible en papel. */
